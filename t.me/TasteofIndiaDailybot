@@ -1,0 +1,44 @@
+import os
+import random
+import requests
+import sys
+from datetime import datetime
+
+# ---------- CONFIGURATION ----------
+BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN")
+CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID")
+
+if not BOT_TOKEN or not CHAT_ID:
+    print("Error: Missing TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID environment variables.")
+    sys.exit(1)
+
+LOVE_MESSAGES = [
+    "🌹 Good morning, my love! Every day with you is a gift.",
+    "💖 Just a reminder: you are amazing and you make the world brighter.",
+    "✨ Thinking of you always. Hope your day is as beautiful as you are.",
+    "💕 You are my sunshine on a cloudy day. Sending you a warm hug.",
+    "🌼 You make my heart smile. Have a wonderful day!",
+    "💌 You are loved more than you will ever know.",
+    "🌸 Every love story is beautiful, but ours is my favorite.",
+    "⭐ You are the first and last thought of my day.",
+    "💋 Sending you a million kisses across the miles.",
+]
+
+# Pick a random message
+message = random.choice(LOVE_MESSAGES)
+
+# Send the message
+url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
+payload = {
+    "chat_id": CHAT_ID,
+    "text": message,
+    "parse_mode": "HTML"
+}
+
+try:
+    response = requests.post(url, json=payload, timeout=10)
+    response.raise_for_status()
+    print(f"[{datetime.now()}] Success: {message}")
+except Exception as e:
+    print(f"[{datetime.now()}] Failed: {e}")
+    sys.exit(1)
